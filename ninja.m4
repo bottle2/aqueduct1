@@ -62,7 +62,7 @@ build web/meme2.jpg: arb web/meme.jpg
 
 build web/stats.html: arb base.m4 dump.m4 home.m4 movies.m4 vehicle-building-games.m4 programming.m4 bookmarks.m4 dead.m4 macacarium.m4 | uri_xgh stats.m4 web.m4
   cmd1=m4
-  cmd2=| ./uri_xgh | m4 base.m4 web.m4 - stats.m4 >
+  cmd2=| ./uri_xgh | m4 base.m4 web.m4 - stats.m4 | sed "s/@aq@/'/g" >
 
 # build web/music.html: m42 music.m4 template.m4
 #  arg=-DXGH_OUTPUT=html

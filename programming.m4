@@ -146,14 +146,14 @@ XGH_WEB(`dnl
  <td>free</td>
  <td>Web</td>
  <td>medals, leaderboards and shared creations</td>
- <td><a href="https://www.newgrounds.io/get-started/">Newgrounds.io</a></td>
+ <td>XGH_A(`https://www.newgrounds.io/get-started/',`Newgrounds.io')</td>
 </tr>
 <tr>
  <th scope="row">Steam</th>
  <td>sellable</td>
  <td>native</td>
  <td></td>
- <td><a href="https://partner.steamgames.com/doc/features?l=english">Steamworks</a></td>
+ <td>XGH_A(`https://partner.steamgames.com/doc/features?l=english',`Steamworks')</td>
 </tr>
 <tr>
  <th scope="row">Netflix</th>
@@ -166,7 +166,7 @@ XGH_WEB(`dnl
  <td></td>
  <td></td>
  <td></td>
- <td><a href="https://docs.discord.com/developers/activities/overview">link</a></td>
+ <td>XGH_A(`https://docs.discord.com/developers/activities/overview',`link')</td>
 </tr>
 <tr>
  <th scope="row">Itch.io</th>
@@ -188,7 +188,7 @@ XGH_WEB(`dnl
  <td></td>
  <td>Web</td>
  <td></td>
- <td><a href="https://developers.google.com/youtube/gaming/playables">link</a></td>
+ <td>XGH_A(`https://developers.google.com/youtube/gaming/playables',`link')</td>
 </tr>
 </tbody>
 </table>
@@ -713,7 +713,7 @@ XGH_LI(`links for C11, C23, C99, SUSv4 ("Issue 7" ca. 2008, updated in 2018) plu
 XGH_HUL2(`2',`snippets',`Snippets (maybe unknown)',`dnl
 XGH_LI(`XGH_CI(`gcc -x c /dev/null -dM -E')')
 XGH_LI(`XGH_CI(`gcc -x c /usr/include/limits.h -dM -E')')
-XGH_LI(`XGH_CI(``#define' S(x) <x.h> \n `#include' S(stdio)')')
+XGH_LI(`XGH_CI(``#define' S(x) XGH_LT`'x.h`'XGH_GT \n `#include' S(stdio)')')
 XGH_LI(`XGH_CI(`gdb -tui -ex "tui layout split"')')
 XGH_LI(`cc -O1 -g -c a.c  objdump --visualize-jumps -S a.o `#'')
 ')

@@ -1,3 +1,17 @@
+some ninja guidelines:
+
+- make still is your friend. friendship isn't over
+
+some m4 guidelines:
+
+- strictly follow autoconf perfect style
+- cherish and strive for verticality
+- user macros must have fixed argument count
+- internal macros can take variable arguments for convenience
+- the macro namespace is one big hashtable
+
+---
+
 # The Web server and website written in C
 
 Reverse engineer in C the following: https://github.com/diafygi/acme-tiny/blob/main/acme_tiny.py

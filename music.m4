@@ -1,3 +1,4 @@
+XGH_CR_BENTO(`X')dnl
 XGH_TIT(`List of music')
 define(`XGH_MOOD___ULTRA',`Ultra')dnl
 define(`XGH_MOOD___HIGH',`High testosterone')dnl

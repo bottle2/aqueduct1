@@ -1,3 +1,4 @@
+XGH_CR_BENTO(`X')dnl
 XGH_TIT(`Dead interests')
 XGH_P(`Table of contents:')
 XGH_TOC
@@ -407,6 +408,8 @@ XGH_LIAL(`https://en.wikipedia.org/wiki/South_Atlantic_Anomaly')
 XGH_LIAL(`https://en.wikipedia.org/wiki/Foehn_wind')
 ')
 XGH_HUL2(`2',`fashion',`Fashion, aesthetic, health and fitness',`dnl
+XGH_LIAL(`https://www.reflectacles.com/')
+XGH_LIAL(`https://www.bgr.com/2129895/glasses-upgrade-avoid-facial-recognition-ir-lenses/')
 XGH_LIAL(`https://www.glasseyeart.com/post/seeing-red-a-brief-history-of-red-glass')
 XGH_LIAL(`https://en.wikipedia.org/wiki/Uranium_glass')
 XGH_LIAL(`https://en.wikipedia.org/wiki/Zoot_suit')
@@ -425,8 +428,10 @@ XGH_LIAL(`https://iso-9899.info/candide/pisg/c.html')
 ')
 XGH_HUL2(`2',`papa_franku',`Filthy Frank',`dnl
 XGH_LIAL(`https://www.youtube.com/watch?v=dv3_5XaSIXI')
+XGH_LIAL(`https://www.youtube.com/watch?v=1FjYXY9rwDg')
 ')
 XGH_HUL2(`2',`more_nerd',`Nerd facts, funnies and history',`dnl
+XGH_LIAL(`https://www.youtube.com/watch?v=uRGljemfwUE')
 XGH_LIA(`http://www.cypherspace.org/adam/shirt/',`perl RSA "munitions" T-Shirt homepage')
 XGH_LIA(`https://lore.kernel.org/ksummit/CAHk-=wiB6FJknDC5PMfpkg4gZrbSuC3d391VyReM4Wb0+JYXXA@mail.gmail.com/',`Re: Maintainers / Kernel Summit 2021 planning kick-off - Linus Torvalds')
 XGH_LIA(`https://www.unicode.org/L2/L2018/18122-mate-emoji.pdf',`18122-mate-emoji.pdf')

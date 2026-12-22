@@ -1,3 +1,6 @@
 [submodule "JSONTestSuite"]
 	path = JSONTestSuite
 	url = https://github.com/nst/JSONTestSuite.git
+[submodule "lab1t1-numeroes"]
+	path = lab1t1-numeroes
+	url = https://github.com/bottle2/lab1t1-numeroes.git

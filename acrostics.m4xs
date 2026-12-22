@@ -1,0 +1,16 @@
+ifdef(`PS',`popdef(`PS',`RS')',`dnl
+pushdef(`PS',
+ `pushdef(`X',`$1')pushdef(`S',`$2`'dnl')dnl
+`'X(`Acrostic',`1',,)S
+`'X(`Mesostic',`2',` checked')S
+`'X(`Telestic',`4',,)`'dnl
+`'popdef(`X',`S')dnl
+')dnl
+pushdef(`RS',
+ `pushdef(`X',`$1')pushdef(`S',`$2`'dnl')dnl
+`'X(`_never',`n',` checked',`Never repeat the same word')S
+`'X(`',      `y',,          `Freely repeat words')S
+`'X(`_other',`c',,          `Repeat words <i>less</i>')`'dnl
+`'popdef(`X',`S')dnl
+')dnl
+')dnl

@@ -1,0 +1,4 @@
+dnl#This is WIP preliminary
+m4exit(69)
+X(`acr',`printf',`putchar')
+X(`noes',`getchar',`ungetc',`printf')

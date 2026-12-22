@@ -1,3 +1,4 @@
+XGH_CR_BENTO(`X')dnl
 XGH_TIT(`Movies')
 XGH_UL(`XGH_LI(`Skip to XGH_A(``#'acs',`animes, cartoons and series')')')
 XGH_P(`Table of contents:')
@@ -343,3 +344,9 @@ dnl # A Ponte do Rio Kwai (1957)
 dnl # Wild Horse Nine
 dnl # Crippled Avengers
 dnl # JFK (1991)
+dnl # Garden State (2004)
+dnl # blazing saddles
+dnl # ReBoot (1994)
+dnl # Stargate (original series)
+dnl # MacGyver (series)
+dnl # farscape (boring in later seasons)

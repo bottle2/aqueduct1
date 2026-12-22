@@ -1,6 +1,17 @@
+I'll try to fuzz using virt-sandbox from libvirt and AFL++
+
 some ninja guidelines:
 
 - make still is your friend. friendship isn't over
+
+two m4 styles are in use:
+
+- savage style
+  - dangerously minuscule macro names
+  - changecom used to comment-out enormous parts of the file and
+    restrict where m4 expansion occurs
+- enterprise style
+  - all macros have one common prefix
 
 some m4 guidelines:
 
@@ -9,6 +20,8 @@ some m4 guidelines:
 - user macros must have fixed argument count
 - internal macros can take variable arguments for convenience
 - the macro namespace is one big hashtable
+- fear death by one thousand abstractions
+  - sometimes assertions are better than deduplication
 
 ---
 

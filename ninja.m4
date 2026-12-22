@@ -1,4 +1,4 @@
-define(`XGH_CC',`clang -ferror-limit=1')dnl
+define(`XGH_CC',`clang -ferror-limit=1 -fcolor-diagnostics')dnl
 dnl # define(`XGH_CC',`gcc -fmax-errors=1')dnl
 rule regen
   command=m4 $in > $out
@@ -18,6 +18,10 @@ rule ragel
   deps=gcc
   command= ragel -G2 $in && sed -n 's/^#line .* \(.*\)$$/\1/p' $out $
          | grep -v $out | sort | uniq | xargs echo '$out:' > $out.d
+
+rule ragelsvg
+  command= ragel -pV $in | dot -Tsvg > $out
+
 #rule cc
 #  depfile=$out.d
 #  deps=gcc
@@ -28,6 +32,7 @@ rule cc2
   command=XGH_CC -MMD -MF $out.d -fdiagnostics-color=always $cflags -o $out $in
 rule cce
   command=tcc $cflags -run $in > $out
+
 build build.ninja: regen ninja.m4
 build json_xgh.c: ragel json_xgh.rl
 build json_xgh: cc2 json_xgh.c
@@ -47,24 +52,80 @@ rule arb
 dnl # define(`PAGE_XS',`define(`X',`$1')`'X(home,index)`'undefine(`X')')dnl
 
 # TODO warnings
-build web/index.html: m42 base.m4 web.m4 home.m4
-build web/movies.html: m42 base.m4 collect.m4 movies.m4 web.m4 movies.m4
-build web/vehicle-building-games.html: m42 base.m4 web.m4 vehicle-building-games.m4
-build web/not_found.html: m42 base.m4 web.m4 not_found.m4
-build web/programming.html: m42 base.m4 collect.m4 programming.m4 web.m4 programming.m4
-build web/bookmarks.html: m42 base.m4 web.m4 bookmarks.m4
-build web/dead.html: m42 base.m4 collect.m4 dead.m4 web.m4 dead.m4
-build web/music.html: m42 base.m4 collect.m4 music.m4 web.m4 music.m4
+
+define(`XGH_PAGE_',)dnl
+define(`XGH_PAGE_XS2',`XGH_PAGE_$1(shift($@))')dnl
+define(`XGH_PAGE_XS',`XGH_PAGE_XS2(
+  `CW', `movies',
+  `CW', `vehicle-building-games',
+   `W', `not_found',
+  `CW', `programming',
+   `W', `bookmarks',
+  `CW', `dead',
+  `CW', `music',
+   `WS',`demos',`acrostics.m4xs',
+)')dnl
+
+
+define(`XGH_DEFINE1',`define(`XGH_PAGE_$1',`$2`'XGH_PAGE_$'`2(shift(shift($'`@)))')')dnl
+define(`XGH_DEFINE2',`define(`XGH_PAGE_$1',`$2`'XGH_PAGE_$'`3(shift(shift(shift($'`@))))')')dnl
+
+XGH_DEFINE1(`W',`build web/$1.html: m42 base.m4 web.m4 $1.m4
+')dnl
+XGH_DEFINE1(`CW',`build web/$1.html: m42 base.m4 collect.m4 $1.m4 web.m4 $1.m4
+')dnl
+XGH_DEFINE2(`WS',`build $1.html: m42 base.m4 web.m4 $1.m4 | $2
+')dnl
+
+XGH_PAGE_XS
 
 build web/meme2.jpg: arb web/meme.jpg
   cmd1=magick
   cmd2=-resize 1200x627 -quality 100 -background "rgb(244,242,238)" -gravity center -extent 1200x627
 
-build web/stats.html: arb base.m4 dump.m4 home.m4 movies.m4 vehicle-building-games.m4 programming.m4 bookmarks.m4 dead.m4 macacarium.m4 | uri_xgh stats.m4 web.m4
+# TODO add my favorite coffee meme
+
+XGH_DEFINE1(`W', ` $1.m4')dnl
+XGH_DEFINE1(`CW',` $1.m4')dnl
+XGH_DEFINE2(`WS',` $1.m4')dnl
+
+build web/index.html: arb base.m4 dump.m4 home.m4 XGH_PAGE_XS | uri_xgh web.m4
   cmd1=m4
-  cmd2=| ./uri_xgh | m4 base.m4 web.m4 - stats.m4 | sed "s/@aq@/'/g" >
+  cmd2=| ./uri_xgh | m4 base.m4 web.m4 - home.m4 | sed "s/@aq@/'/g" >
 
-# build web/music.html: m42 music.m4 template.m4
-#  arg=-DXGH_OUTPUT=html
+rule cc3
+  command=XGH_CC -Wpedantic -Wall -Wextra -Wshadow -g3 -Og -fsanitize=address,undefined,bounds $in -o $out
 
+build acrostics.rl: m42 acrostics.m4 | acrostics.m4xs
+build acrostics.c: ragel acrostics.rl
+build acrostics: cc3 acrostics.c
+# build acrostics.svg: ragelsvg acrostics.rl
+
+rule emscr
+  command = emcc --shell-file=$shell $
+                 -mreference-types $
+  	         -sWASM=0 $
+                 -sEXPORTED_FUNCTIONS=_free $
+                 -sEXPORTED_RUNTIME_METHODS=stringToNewUTF8,UTF8ToString $
+                 -Wpedantic -Wall -Wextra $
+                 -Oz -flto $
+                 -fcolor-diagnostics $
+                 $in -o $out
+
+rule emscr2
+  command = emcc $cflags $
+                 -mreference-types $
+                 -Wpedantic -Wall -Wextra $
+                 -Oz -flto $
+                 -fcolor-diagnostics $
+                 $in -o $out
+
+build web/portfolio.html | web/demos.js: emscr demos.c | numeroes.c demos.html acrostics.c demos.inc
+  shell=demos.html
+
+# lazy ass shit shit shit shit shit shit shit fuck
+#build numeroes.o: emscr2 numeroes.c | demos.inc
+#  gay=cd lab1t1-numeroes; pwd;
+#  sex=../
+  
 # vim: syntax=ninja

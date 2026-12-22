@@ -1,3 +1,4 @@
+XGH_CR_BENTO(`X')dnl
 XGH_TIT(`Bookmarks')
 XGH_HUL(`2',`Funnies and culture',`dnl
 XGH_LIAL(`https://sackheads.org/~bnaylor/spew/away_msgs.html')

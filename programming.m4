@@ -1,3 +1,4 @@
+XGH_CR_BENTO(`X')dnl
 XGH_OMEGA(
   `TIT',`Programming',
   `HUL5',`2',`quick',`Quick links',
@@ -18,10 +19,14 @@ XGH_HUL4(`3',`next',`What I eagerly want to do next',
   `I',`Create a toy compiler with LLVM and GCC',
   `S',`https://aflplus.plus/',
   `S',`https://sqlite.org/testing.html',
-  `I',
+  `U',
 `Adopt all testing produceres described for
 XGH_A3(`SQLite'), specially setting up
 XGH_A3(`AFL++') to fuzz test my code',
+    `I',`dnl
+So, fuzzing is dangerous, I@aq@d need a VM, and XGH_CI(`virt-sandbox')
+looks like a perfect fit, but is unmaintained, so what do...
+',,
   `I',`Try my hand at cross compilation',
   `I',`Make my first installer for Windows',
   `I',`Use PGO with actual improvements',

@@ -52,6 +52,7 @@ define(`XGH_GAME___LOC_WIKIPEDIA',`Wikipedia')dnl
 define(`XGH_GAME___LOC_WINDOWS_STORE',`Windows Store')dnl
 define(`XGH_GAME___LOC_XBOX',`Xbox')dnl
 define(`XGH_GAME___LOC_YOUTUBE',`YouTube')dnl
+XGH_CR_BENTO(`2020, X')dnl
 XGH_TIT(`List of vehicle building games')
 XGH_UL(`dnl
 XGH_GAME2(`Piece by Piece',

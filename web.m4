@@ -3,20 +3,11 @@ define(`XGH_PT_D',)dnl
 define(`XGH_PT_W',`$1')dnl
 define(`XGH_PT_WC',`$1')dnl
 _
-dnl#define(`XGH_COPYRIGHT',
-dnl#  `ifelse(
-dnl#    `$#',`0',
-dnl#      `errprint(`error: copyright years not defined using XGH_COPYRIGHT_YEARS')m4exit(1)',
-dnl#      `define(`XGH_COPYRIGHT_YEARS',`$*')'dnl
-dnl#`')'dnl
-dnl#)dnl
-dnl#We don't get to have a sticky footer for now because web
-define(`XGH_FOOTER',)dnl
-define(`XGH_NO_FOOTER',`define(`XGH_FOOTER',)')dnl
 XGH_H_RESET`'dnl
+_
 m4wrap(`divert(0)dnl
 <!DOCTYPE html>
-<html lang="en">
+<html lang="XGH_WEB_LANG___">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +19,30 @@ m4wrap(`divert(0)dnl
 nav ol {
   list-style-type: none;
 }
+/* https://css-tricks.com/a-clever-sticky-footer-technique/ */
+html, body {
+  height: 100%;
+}
+body > footer {
+  position: sticky;
+  top: 100vh;
+  margin-bottom: 16px;
+}
+/* https://stackoverflow.com/questions/41173185/sticky-footer-adds-scroll-bar */
+body h1:first-of-type {
+  margin-top: 0;
+  padding-top: 21.44px;
+}
+body {
+  margin-top: 0;
+}
 </style>
 </head>
 <body>')dnl
 m4wrap(`divert(9)dnl
 `'XGH_FOOTER(`<footer>
 `'`'<hr />
-`'`'<p>Copyright &copy; XGH_COPYRIGHT_YEARS Bento Borges Schirmer</p>
-`'`'<p>
-`'`'  I have never used generative AI in any of my production or
-`'`'  contributions, for instance: code, texts, slideshow presentations,
-`'`'  class scripts, presentation scripts, diagrams, charts and figures.
-`'`'  Furthermore generative AI is not part of my daily life, e.g. to
-`'`'  summarize, explain, learn, sketch, get ideas or correct.
-`'`'</p>
+`'`'<p>Copyright &copy; XGH_CR___TXT</p>
 `'</footer>
 `'')dnl
 `'</body>

@@ -8,6 +8,9 @@ define(`XGH_PT_W',`m4exit(`33')')dnl
 define(`XGH_PT_WC',`m4exit(`34')')dnl
 define(`XGH_WEB_TITLE',`m4exit(`32')')dnl
 _
+define(`XGH_WEB_LANG___',`en')dnl
+define(`XGH_LANG_PT',`define(`XGH_WEB_LANG___',`pt-BR')XGH_C0XX($@)')dnl
+_
 define(`XGH_AMP',`&amp;')dnl
 define(`XGH_GT',`&gt;')dnl
 define(`XGH_LT',`&lt;')dnl
@@ -38,9 +41,15 @@ define(`XGH_CI',`<code>$1</code>')dnl
 _
 define(`XGH_TOC',`<nav><ol>XGH_NL`'undivert(3)</ol></nav>`'XGH_C0XX($@)')dnl
 _
+define(`XGH_CR___TXT',`m4exit(`77')')dnl
+define(`XGH_CR_BENTO',`define(`XGH_CR___TXT',`$1 Bento Borges Schirmer')')dnl
+define(`XGH_FOOTER',`$1')dnl
+define(`XGH_NO_FOOTER',`define(`XGH_FOOTER',)')dnl
+_
 define(`XGH_H',`<h$1>$2</h$1>')dnl
 define(`XGH_H2',`XGH_PT_WC(`XGH_H_UPD(`$1')')`'<h$1 id="$2">XGH_H___CNT $3</h$1>`'XGH_PT_C(`divert(3)XGH_LIA(``#'$2',`XGH_H___CNT $3')`'divert(-1)')`'XGH_PT_D(``#'$2')')dnl
 define(`XGH_H3',`<h$1 id="$2">$3</h$1>')dnl
+define(`XGH_H4',`<h$1>$2</h$1>`'XGH_C2XX($@)')dnl
 define(`XGH_TIT',`define(`XGH_WEB_TITLE',`$1')XGH_H(`1',`$1')XGH_C1XX($@)')dnl
 _
 define(`XGH_UL',`<ul>XGH_NL`'$1`'</ul>')dnl
@@ -92,6 +101,9 @@ define(`XGH_GAME2_',`ifelse(`0',`$#',,`1',`$#',`XGH_GAME_LOC$1',`XGH_GAME_LOC$1`
 define(`XGH_GAME_LOC',` [$1]')dnl
 define(`XGH_GAME___PART3')dnl
 define(`XGH___ALPHABET',`abcdefghijklmnopqrstuvwxyz')dnl
+define(`XGH___ALPHABET_U',`ABCDEFGHIJKLMNOPQRSTUVWXYZ')dnl
+define(`XGH_TU',`translit(`$1',XGH___ALPHABET,XGH___ALPHABET_U)')dnl
+define(`XGH_TL',`translit(`$1',XGH___ALPHABET_U,XGH___ALPHABET)')dnl
 define(`XGH___FN_I',`0')dnl
 define(`XGH_FN_INC',`dnl
 `'define(`XGH___FN_L',substr(XGH___ALPHABET,XGH___FN_I,`1'))dnl
